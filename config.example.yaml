@@ -1,0 +1,94 @@
+# X Outreach Agent Configuration
+# Copy this file to config.yaml and fill in your details
+
+# ─── Your Identity ───────────────────────────────────────────────────────────
+sender:
+  name: "Your Name"
+  title: "co-founder of YourProduct"
+  product_name: "YourProduct"
+  product_url_a: "https://yourproduct.com/landing-a"
+  product_url_b: "https://yourproduct.com/landing-b"
+
+# ─── Target Persona ──────────────────────────────────────────────────────────
+target:
+  description: "Solo/indie founders actively building software products"
+  follower_range: [500, 50000]
+  must_have_product: true
+  dm_must_be_open: true
+
+  # Skip these account types
+  skip_types:
+    - agencies
+    - studios
+    - coaching/mentoring businesses
+    - communities/newsletters
+    - VC firms
+    - podcasts
+    - accounts with "we are/we're" (organizations)
+
+# ─── Search Queries ──────────────────────────────────────────────────────────
+# Used to find candidates on X search
+search_queries:
+  - '"just shipped" "my app" -filter:replies'
+  - '"bootstrapped to" "MRR"'
+  - '"launched" "solo founder"'
+  - '"indie hacker" "building"'
+
+# ─── DM Templates ────────────────────────────────────────────────────────────
+# Each template has 2 parts:
+#   message_1: The main body (NO URLs!)
+#   message_2: The URL follow-up (sent as separate message)
+#
+# Placeholders:
+#   [name]    → candidate's first name
+#   [product] → their product name (Template A)
+#   [topic]   → their area/journey (Template B)
+
+templates:
+  A:
+    name: "Product-focused"
+    use_when: "bio mentions MRR, revenue, funding, bootstrapped, or $ figures"
+    message_1: |
+      Hey [name] 👋
+
+      [Your name] here, [your title]. Saw [product] — really cool what you're building.
+
+      [Your background — 1-2 sentences establishing credibility]
+
+      [Your value proposition — what you're offering and why it matters to them. Keep it specific and founder-relevant. 2-3 sentences max.]
+
+      We're having honest conversations with founders we respect — not pitching, just listening. 20 min, no agenda.
+
+      Open to a conversation?
+    message_2: "Here's a quick look 👉 [product_url_a]"
+
+  B:
+    name: "Community-focused"
+    use_when: "bio mentions community, users, build in public, indie hacker"
+    message_1: |
+      Hey [name] 👋
+
+      [Your name] here, [your title]. Been following [topic] — respect the hustle.
+
+      [Your background — 1-2 sentences establishing credibility]
+
+      [Your value proposition — framed around community/early users. 2-3 sentences max.]
+
+      We're talking to founders we respect — not pitching, just listening. 20 min, no agenda.
+
+      Down for a chat?
+    message_2: "Here's a quick look 👉 [product_url_b]"
+
+# ─── Rate Limiting ───────────────────────────────────────────────────────────
+rate_limits:
+  interval_seconds: 600       # 10 minutes between DMs (don't go lower!)
+  max_per_stage: 8            # Max DMs before mandatory pause
+  pause_between_stages: true  # Require manual restart between stages
+
+# ─── Skip List ───────────────────────────────────────────────────────────────
+# Accounts to never contact (add handles without @)
+skip_list: []
+
+# ─── Sent List ───────────────────────────────────────────────────────────────
+# Accounts already contacted (auto-populated by agent, or add manually)
+sent_list: []
